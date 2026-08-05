@@ -3,8 +3,19 @@ import urllib.request
 import numpy as np
 import tensorflow as tf
 
+import string
+
 def load_data(url="https://storage.googleapis.com/download.tensorflow.org/data/shakespeare.txt", filepath="shakespeare.txt"):
-    """Downloads and loads the text dataset."""
+    """
+    Downloads and loads the text dataset.
+    
+    Args:
+        url (str): The URL to download the dataset from.
+        filepath (str): The local path where the file will be saved.
+        
+    Returns:
+        str: The full text from the dataset, converted to lowercase with all punctuation removed.
+    """
     if not os.path.exists(filepath):
         print(f"Downloading dataset from {url}...")
         urllib.request.urlretrieve(url, filepath)
@@ -15,11 +26,37 @@ def load_data(url="https://storage.googleapis.com/download.tensorflow.org/data/s
     # Convert to lowercase
     text = text.lower()
     
+    # Remove punctuation
+    translator = str.maketrans('', '', string.punctuation)
+    text = text.translate(translator)
+    
+    # We will also remove newlines so the output is purely alphabetical/spaces
+    text = text.replace('\n', ' ').replace('\r', '')
+
+    
     print(f"Total characters in dataset: {len(text)}")
     return text
 
 def preprocess_data(text, seq_length=40, step=3):
-    """Tokenizes characters and prepares sequences."""
+    """
+    Tokenizes characters and prepares sequences for LSTM training.
+    
+    This function processes the clean text into sequences of characters (x) and 
+    their corresponding next character (y).
+    
+    Args:
+        text (str): The clean string to process.
+        seq_length (int): Number of characters in each input sequence.
+        step (int): Number of characters to skip between sequences (stride).
+        
+    Returns:
+        tuple: (x, y, chars, char_indices, indices_char)
+            x: Input sequences (numpy array of integers).
+            y: Target next character (one-hot encoded numpy array).
+            chars: Sorted list of unique characters (the vocabulary).
+            char_indices: Dictionary mapping characters to integer indices.
+            indices_char: Dictionary mapping integer indices to characters.
+    """
     # Unique characters in the text
     chars = sorted(list(set(text)))
     char_indices = dict((c, i) for i, c in enumerate(chars))

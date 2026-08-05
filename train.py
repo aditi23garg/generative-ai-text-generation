@@ -5,6 +5,12 @@ from model import build_model
 import json
 
 def train():
+    """
+    Loads preprocessed dataset, compiles the LSTM model, and trains it.
+    
+    This function utilizes ModelCheckpoint to save the best model weights based
+    on validation loss, and EarlyStopping to halt training if the model stops improving.
+    """
     # Load dataset
     print("Loading preprocessed data...")
     x = np.load("data/x.npy")

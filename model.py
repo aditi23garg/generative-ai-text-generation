@@ -5,14 +5,21 @@ from tensorflow.keras.optimizers import Adam
 
 def build_model(vocab_size, seq_length):
     """
-    Builds an LSTM model for text generation.
-    Since we are feeding characters encoded as integer sequences if we use an Embedding layer,
-    Wait, in `data_preprocessing.py`, we actually one-hot encoded `y` but `x` is integer encoded.
-    Let's check data_preprocessing.py:
-    x[i, t] = char_indices[char]
-    y[i, char_indices[next_chars[i]]] = 1.0
-    So x is integer encoded (shape: [samples, seq_length]), y is one-hot encoded (shape: [samples, vocab_size]).
-    This is perfect for an Embedding layer.
+    Builds an LSTM neural network model for text generation.
+    
+    The architecture is designed to learn patterns in sequences of characters.
+    - Embedding Layer: Maps discrete character indices to dense vectors of fixed size (64).
+    - LSTM Layers: Two stacked LSTM layers with 128 units each. The first returns 
+                   sequences so the second can process the full temporal output.
+    - Dense Layer: A fully connected layer with Softmax activation that outputs 
+                   a probability distribution over the vocabulary.
+                   
+    Args:
+        vocab_size (int): Number of unique characters in the dataset.
+        seq_length (int): Length of the input sequences.
+        
+    Returns:
+        tf.keras.Model: The compiled Keras model ready for training.
     """
     model = Sequential([
         Embedding(input_dim=vocab_size, output_dim=64, input_length=seq_length),

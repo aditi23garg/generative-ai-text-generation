@@ -1,10 +1,14 @@
 # 📜 Generative AI LSTM Text Generation
 
-### 🛠 Tech Stack
-- **Language**: Python 3
-- **Deep Learning Framework**: TensorFlow 2 / Keras
-- **Data Processing**: NumPy, Python `string` module
-- **Version Control**: Git / GitHub
+<div align="center">
+  
+  ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+  ![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white)
+  ![Keras](https://img.shields.io/badge/Keras-D00000?style=for-the-badge&logo=keras&logoColor=white)
+  ![NumPy](https://img.shields.io/badge/Numpy-777BB4?style=for-the-badge&logo=numpy&logoColor=white)
+  ![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
+
+</div>
 
 ---
 
@@ -12,6 +16,51 @@
 This project is an end-to-end implementation of a Generative Artificial Intelligence (AI) model built from scratch. Specifically, it employs a character-level Long Short-Term Memory (LSTM) recurrent neural network (RNN) to generate coherent text based on the stylistic patterns of William Shakespeare.
 
 The pipeline covers everything from automated raw data downloading and vocabulary tokenization to model architecture design, training, and probabilistic inference (text generation).
+
+---
+
+## 🚀 Getting Started (How to Run)
+
+Follow these instructions to get a copy of the project up and running on your local machine for development and testing purposes.
+
+### Prerequisites
+Make sure you have Python 3.8+ installed. It's recommended to use a virtual environment.
+```bash
+python -m venv venv
+source venv/bin/activate  # On Windows use: venv\Scripts\activate
+```
+
+### Installation
+1. Clone the repository:
+```bash
+git clone https://github.com/aditi23garg/generative-ai-text-generation.git
+cd generative-ai-text-generation
+```
+
+2. Install the required dependencies:
+```bash
+pip install -r requirements.txt
+```
+
+### Execution
+
+**Step 1: Download and Preprocess Data**
+This script will download Shakespeare's complete works, remove all punctuation, vectorize the characters, and save the mapped vocabulary.
+```bash
+python data_preprocessing.py
+```
+
+**Step 2: Train the Model**
+This will build the LSTM architecture and begin training. The best model weights will be saved automatically to the `models/` directory. (Note: You can tweak `epochs` and `batch_size` inside this file).
+```bash
+python train.py
+```
+
+**Step 3: Generate Text**
+Once trained, run the generation script to see the AI output novel text based on a random seed string!
+```bash
+python generate.py
+```
 
 ---
 
@@ -78,7 +127,3 @@ The development workflow was broken down into five distinct phases:
 ### Challenge 3: Balancing Training Time and Quality
 **Issue:** Generating 100,000 sequences of length 40 is computationally expensive to train without a dedicated GPU.
 **Solution:** We sliced the dataset to a 10,000 sample subset and limited training to 5 epochs for demonstration purposes. While this prevents the model from generating perfectly fluent English, it successfully proved the architectural concept—the model began assembling vowels and consonants into readable pseudo-words within 2 minutes of CPU training.
-
----
-
-*This project was developed iteratively with continuous GitHub synchronization.*
